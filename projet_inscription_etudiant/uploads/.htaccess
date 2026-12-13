@@ -1,0 +1,4 @@
+# Interdit l'exécution de scripts PHP dans ce dossier
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,32 @@
+PROJET DE MI-SEMESTRE : GESTION DES INSCRIPTIONS (PHP / PDO)
+=============================================================
+
+INSTALLATION (XAMPP / WAMP)
+1. Copier le dossier du projet dans htdocs (XAMPP) ou www (WAMP).
+2. Démarrer Apache et MySQL.
+3. Dans phpMyAdmin : Importer le fichier  database/inscription.sql
+   (il crée la base "gestion_inscriptions" avec les tables et 25 étudiants).
+4. Si besoin, modifier config/database.php (port 3306 ou 3307, mot de passe MySQL).
+5. Ouvrir  http://localhost/NOM_DU_DOSSIER/   -> la page de connexion s'affiche.
+
+COMPTE DE DÉPART (modifiable dans la page "Mon compte")
+   E-mail       : herinandrasana@gmail.com
+   Mot de passe : 1234
+   Rôle         : admin
+
+STRUCTURE
+   index.php            point d'entrée (renvoie vers la connexion)
+   config/              connexion PDO à la base
+   includes/            fonctions (dont genererMatricule()), auth, header, footer, photo
+   pages/               toutes les pages (CRUD de chaque entité, tableau de bord...)
+   assets/css/          design vert
+   uploads/             photos des étudiants (doit être accessible en écriture)
+   database/            inscription.sql (structure + données)
+
+RÔLES
+   admin      : tout (utilisateurs, départements, parcours, étudiants, validation des inscriptions)
+   secretaire : étudiants et inscriptions (ajout, modification, réinscription)
+
+MATRICULE (5 chiffres) : préfixe du département (2 chiffres) + numéro d'ordre (3 chiffres)
+   Informatique (30) : 30000, 30001, 30002 ...   Théologie (10) : 10000, 10001 ...
+   Supprimer un étudiant l'archive : son matricule n'est jamais réattribué.
